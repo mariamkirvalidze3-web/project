@@ -5,10 +5,26 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-    <h1>Welcome to SkillSwap</h1>
-    <p>Exchange skills with other people.</p>
-    <a href="{{ url_for('sign_in') }}">Sign in</a>
-    <a href="{{ url_for('sign_up') }}">Sign up</a>
-    <a href="{{ url_for('profile') }}">My profile</a>
+    <header class="site-header">
+        <a href="{{ url_for('home') }}" class="brand">SkillSwap</a>
+        <nav>
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('search') }}">Search</a>
+            <a href="{{ url_for('my_profile') }}">My Account</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <div class="card">
+            <h1>Welcome to SkillSwap</h1>
+            <p class="subtitle">Placeholder home page — Luka's part will go here.</p>
+            <div class="actions">
+                <a href="{{ url_for('sign_up') }}" class="btn">Sign Up</a>
+                <a href="{{ url_for('sign_in') }}" class="btn btn-secondary">Sign In</a>
+                <a href="{{ url_for('search') }}" class="btn btn-secondary">Search Skills</a>
+                <a href="{{ url_for('my_profile') }}" class="btn btn-secondary">My Profile</a>
+            </div>
+        </div>
+    </main>
 </body>
 </html>

@@ -1,17 +1,74 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>My profile</title>
+    <title>{{ profile.get("name", "Profile") }} - SkillSwap</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-    <h1>My profile</h1>
-    <p><b>Name:</b> {{ profile.get("name", "Not added yet") }}</p>
-    <p><b>About me:</b> {{ profile.get("bio", "Not added yet") }}</p>
-    <p><b>I can teach:</b> {{ profile.get("teach", "Not added yet") }}</p>
-    <p><b>I want to learn:</b> {{ profile.get("learn", "Not added yet") }}</p>
-    <a href="{{ url_for('edit_profile') }}">Edit profile</a>
-    <a href="{{ url_for('other_profile') }}">View another profile</a>
-    <a href="{{ url_for('home') }}">Home</a>
+    <header class="site-header">
+        <a href="{{ url_for('home') }}" class="brand">SkillSwap</a>
+        <nav>
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('search') }}">Search</a>
+            <a href="{{ url_for('my_profile') }}">My Account</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        {% if not is_owner %}
+            <a href="{{ url_for('search') }}" class="back-link">&larr; Back to Search Results</a>
+        {% endif %}
+
+        <div class="card profile-card">
+            <div class="profile-header">
+                {% if profile.get("photo") %}
+                    <img src="{{ url_for('static', filename=profile.get('photo')) }}" alt="{{ profile.get('name') }}" class="avatar">
+                {% else %}
+                    <div class="avatar avatar-placeholder">{{ profile.get("name", "?")[:1] | upper }}</div>
+                {% endif %}
+
+                <div>
+                    <h1>{{ profile.get("name", "Not added yet") }}</h1>
+                    <p class="meta"><strong>Experience Level:</strong> {{ profile.get("experience_level", "Not set") }}</p>
+                    <p class="meta"><strong>Languages Spoken:</strong> {{ profile.get("languages", []) | join(", ") or "Not added yet" }}</p>
+                </div>
+            </div>
+
+            <div class="section">
+                <h3>About Me</h3>
+                <p>{{ profile.get("bio") or "Not added yet." }}</p>
+            </div>
+
+            <div class="section">
+                <h3>Skills I Can Teach</h3>
+                <div class="tags">
+                    {% for skill in profile.get("teach", []) %}
+                        <span class="tag tag-teach">{{ skill }}</span>
+                    {% else %}
+                        <span class="muted">Not added yet.</span>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="section">
+                <h3>Skills I Want to Learn</h3>
+                <div class="tags">
+                    {% for skill in profile.get("learn", []) %}
+                        <span class="tag tag-learn">{{ skill }}</span>
+                    {% else %}
+                        <span class="muted">Not added yet.</span>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="actions">
+                {% if is_owner %}
+                    <a href="{{ url_for('edit_profile') }}" class="btn">Edit Profile</a>
+                {% else %}
+                    <button type="button" class="btn" onclick="alert('Contact feature coming soon!')">Contact / Connect</button>
+                {% endif %}
+            </div>
+        </div>
+    </main>
 </body>
 </html>
