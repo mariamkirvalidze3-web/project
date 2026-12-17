@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit profile</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>Edit my profile</h1>
+    <form method="POST">
+        <label>Name</label>
+        <input name="name" value="{{ profile.get('name', '') }}" required>
+        <label>About me</label>
+        <textarea name="bio">{{ profile.get('bio', '') }}</textarea>
+        <label>I can teach</label>
+        <input name="teach" value="{{ profile.get('teach', '') }}">
+        <label>I want to learn</label>
+        <input name="learn" value="{{ profile.get('learn', '') }}">
+        <button type="submit">Save profile</button>
+    </form>
+    <a href="{{ url_for('profile') }}">Back to my profile</a>
+    <a href="{{ url_for('home') }}">Home</a>
+</body>
+</html>

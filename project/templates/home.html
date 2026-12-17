@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SkillSwap - Home</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>Welcome to SkillSwap</h1>
+    <p>Exchange skills with other people.</p>
+    <a href="{{ url_for('sign_in') }}">Sign in</a>
+    <a href="{{ url_for('sign_up') }}">Sign up</a>
+    <a href="{{ url_for('profile') }}">My profile</a>
+</body>
+</html>

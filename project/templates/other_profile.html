@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Other profile</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>Another user's profile</h1>
+    <p>This page will show another user's information later.</p>
+    <a href="{{ url_for('profile') }}">Back to my profile</a>
+    <a href="{{ url_for('home') }}">Home</a>
+</body>
+</html>
